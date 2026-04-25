@@ -1,0 +1,37 @@
+{
+  "manifest_version": 2,
+  "name": "JIRA Ticket Extractor",
+  "version": "1.0",
+  "description": "Click the toolbar icon on any JIRA ticket to copy all content to clipboard as JSON.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "jira-extractor@danatobob",
+      "strict_min_version": "57.0"
+    }
+  },
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "tabs"
+  ],
+  "browser_action": {
+    "default_icon": "icons/icon.svg",
+    "default_title": "Copy JIRA Ticket to Clipboard"
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.atlassian.net/browse/*",
+        "*://*.atlassian.net/jira/software/*/issue/*",
+        "*://*.atlassian.net/jira/*/issue/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+
